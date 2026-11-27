@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="image_7254ea4a.jpg" alt="ADUBA Chain Logo" width="180">
+</p>
+
+<h1 align="center">ADUBA Chain</h1>
+
+<p align="center">
+  A Layer-1 Blockchain Building the Future of Decentralized Finance
+  and Cross-Chain Connectivity.
+</p>
+
 # ADUBA-NODE v1.3-testnet
 
 Development release for the ADUBA Proof-of-Stake testnet.
