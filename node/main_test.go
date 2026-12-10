@@ -92,6 +92,26 @@ func TestAddressDeterministic(t *testing.T) {
 		t.Fatal("address not deterministic")
 	}
 }
+func TestAddressADUHexFormat(t *testing.T) {
+	pub := ed25519.PublicKey(make([]byte, ed25519.PublicKeySize))
+	got := address(pub)
+
+	if len(got) != 43 {
+		t.Fatalf("address length = %d, want 43", len(got))
+	}
+	if got[:3] != "ADU" {
+		t.Fatalf("address prefix = %q, want ADU", got[:3])
+	}
+
+	decoded, err := hex.DecodeString(got[3:])
+	if err != nil {
+		t.Fatalf("address suffix is not valid HEX: %v", err)
+	}
+	if len(decoded) != 20 {
+		t.Fatalf("decoded address length = %d bytes, want 20", len(decoded))
+	}
+}
+
 func TestBlockHashDeterministic(t *testing.T) {
 	b := Block{Height: 1, PrevHash: "abc", TxRoot: "def", Proposer: "val1", Timestamp: 1}
 	if hashBlock(b) != hashBlock(b) {

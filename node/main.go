@@ -63,12 +63,12 @@ func canonical(tx Transaction) string {
 }
 func address(pub ed25519.PublicKey) string {
 	h := sha256.Sum256(pub)
-	return "ADU1" + hex.EncodeToString(h[:20])
+	return "ADU" + hex.EncodeToString(h[:20])
 }
 func verify(tx Transaction) bool {
 	if tx.Type != "transfer" || tx.ChainID != ChainID ||
 		tx.From == tx.To ||
-		len(tx.From) != 44 ||
+		len(tx.From) != 43 ||
 		len(tx.To) == 0 || len(tx.To) > 128 ||
 		len(tx.PubKey) != ed25519.PublicKeySize*2 ||
 		len(tx.Sig) != ed25519.SignatureSize*2 {
