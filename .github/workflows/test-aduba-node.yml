@@ -1,0 +1,39 @@
+name: ADUBA-NODE Tests
+
+on:
+  push:
+    branches:
+      - main
+      - recovery/r1-restoration-20261210
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: node/go.mod
+          cache-dependency-path: node/go.mod
+
+      - name: Unit tests
+        working-directory: node
+        run: go test -count=1 ./...
+
+      - name: Static analysis
+        working-directory: node
+        run: go vet ./...
+
+      - name: Build
+        working-directory: node
+        run: go build -o /dev/null .
